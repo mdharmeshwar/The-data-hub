@@ -111,6 +111,44 @@ http://localhost:5000
 - DELETE http://localhost:5000/posts/1
 - POST http://localhost:5000/login
 
+## Deployment
+
+### Render
+
+1. Create a new Web Service on Render.
+2. Connect your GitHub repository.
+3. Set the following environment variables:
+   - (Optional) `NODE_ENV=production`
+4. Configure the build and start commands:
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+5. Deploy.
+
+The API will be available at `https://<your-service-name>.onrender.com`.
+
+### Railway
+
+1. Create a new project on Railway.
+2. Connect your GitHub repository.
+3. Railway auto-detects Node.js and uses `npm start`.
+4. Deploy.
+
+The API will be available at the Railway-provided URL.
+
+### Health Check
+
+To verify the API is running, visit:
+
+```
+GET http://localhost:5000/
+```
+
+Expected response:
+
+```json
+{ "message": "Welcome to The Data Hub API" }
+```
+
 ## Future improvements
 
 - Add request validation
